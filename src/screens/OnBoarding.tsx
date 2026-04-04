@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native'
+import { Alert, View, Text, StyleSheet, Pressable, Image } from 'react-native'
 import React, { useState } from 'react'
 import { SCREEN_CONTENT } from '../constants/content'
+import { GoogleSignInButton } from '../auth/google/GoogleSignInButton'
 
 enum HIGHLIGHT_CONTENT { "TITLE" = "TITLE", "DESCRIPTION" = "DESCRIPTION" }
 type ScreenProps = {
@@ -32,10 +33,13 @@ const OnBoarding = () => {
 }
 
 const Screen = ({ onChangeScreen, content, index, lastIndex }: ScreenProps) => {
+  function handleGoogleSuccess() {
+    Alert.alert('Welcome', 'Google sign-in completed successfully.');
+  }
 
   return (
     <View style={styles.screenContainer}>
-      {content.IMAGE && <Image src={content.IMAGE} style={styles.screenImage} />}
+      {/* {content.IMAGE && <Image src={content.IMAGE} style={styles.screenImage} />} */}
       <View style={styles.titleAndTagLineContainer}>
         <Text style={styles.stepText}>STEP {index + 1}</Text>
         {/* {(content.HIGHLIGHT_WORD && content.HIGHLIGHT_FROM == "TITLE") ? (
@@ -73,14 +77,18 @@ const Screen = ({ onChangeScreen, content, index, lastIndex }: ScreenProps) => {
             );
           })}
         </View>
-        <Pressable style={styles.nextButton} onPress={() => {
-          
-           onChangeScreen(index + 1)
-          
-        }}>
-          <Text style={styles.nextText}>{lastIndex ? "Get Started": "Next"}</Text>
-          <Image source={require('../../assets/right-icon.png')} style={styles.rightIcon} />
-        </Pressable>
+        {lastIndex ? (
+          <GoogleSignInButton onSuccess={handleGoogleSuccess} />
+        ) : (
+          <Pressable style={styles.nextButton} onPress={() => {
+            
+             onChangeScreen(index + 1)
+            
+          }}>
+            <Text style={styles.nextText}>Next</Text>
+            <Image source={require('../../assets/right-icon.png')} style={styles.rightIcon} />
+          </Pressable>
+        )}
       </View>
     </View>
   )
@@ -145,6 +153,7 @@ const styles = StyleSheet.create({
   bottomControls: {
     flexDirection: 'column',
     gap: 24,
+    width: '90%',
   },
   titleContainer:{
     flexDirection:"row",
