@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "697637505700",
+    "project_id": "familymanager-426e5",
+    "storage_bucket": "familymanager-426e5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:697637505700:android:44a2dc5d9463e9cfc7f431",
+        "android_client_info": {
+          "package_name": "com.familymanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAlk_Mo3lo3X4pA7IOkOjy3rKbqvh0G28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

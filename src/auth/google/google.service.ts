@@ -1,18 +1,12 @@
 import { GoogleAuthProvider, getAuth, signInWithCredential } from '@react-native-firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import { GOOGLE_WEB_CLIENT_ID, isGoogleSignInConfigured } from '../../config';
+import { GOOGLE_WEB_CLIENT_ID } from '../../config';
 
 let hasConfiguredGoogleSignin = false;
 
 function configureGoogleSignin() {
   if (hasConfiguredGoogleSignin) {
     return;
-  }
-
-  if (!isGoogleSignInConfigured) {
-    throw new Error(
-      'Google Sign-In is not configured yet. Add your Firebase Web client ID in src/config.ts.',
-    );
   }
 
   GoogleSignin.configure({
