@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique @db.VarChar(255)
+  fullName    String   @db.VarChar(255)
+  email       String   @unique @db.VarChar(255)
+  bloodGroup  String?  @db.VarChar(3)
+  profilePic  String?  @db.VarChar(255)
+  DateOfBirth DateTime?
+  Docs        Doc[]
+  Posts       Post[]
+}
+
+model Doc {
+  id        Int                   @id @default(autoincrement())
+  type      SupportedDocumentType
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+  published Boolean               @default(false)
+  title     String                @db.VarChar(255)
+  author    User                  @relation(fields: [authorId], references: [id])
+  authorId  Int
+  mimeType  String                @db.VarChar(255)
+  filePath  String                @db.VarChar(255)
+  labels    String[]
+  Posts     Post[]
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(255)
+  content   String?
+  published Boolean  @default(false)
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  Int
+  labels    String[]
+  Docs      Doc[]
+}
+
+enum SupportedDocumentType {
+  AadharCard
+  PanCard
+  Passport
+  DrivingLicense
+  VoterId
+  PassportSizePhoto
+  Passbook
+}
